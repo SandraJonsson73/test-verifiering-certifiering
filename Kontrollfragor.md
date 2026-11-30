@@ -34,7 +34,7 @@
 ### Lektion 2 - Övning 2 - Fråga 1
 
 - Varför är CityBike tillverkare av styrenheten, trots att en underleverantör har byggt den?
-Svar: CityBike räknas som tillverkare eftersom styrenheten släpps ut på marknaden under företagets eget varumärke. Därför ansvarar CityBike för att produkten uppfyller tillämpliga EU-krav, även om den har tillverkats av en underleverantör.
+- Svar: CityBike räknas som tillverkare eftersom styrenheten släpps ut på marknaden under företagets eget varumärke. Därför ansvarar CityBike för att produkten uppfyller tillämpliga EU-krav, även om den har tillverkats av en underleverantör.
 
 ### Lektion 2 - Övning 2 - Fråga 2
 
