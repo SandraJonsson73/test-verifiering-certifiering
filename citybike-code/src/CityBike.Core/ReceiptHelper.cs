@@ -12,15 +12,13 @@ public class ReceiptHelper
     public string Make(string? customerName, int seconds, int bikeId, int customerType, string? email, bool sendEmail)
     {
         string receiptText = "";
-        
+
         receiptText = receiptText + GetGreeting(customerName);
         
         receiptText = receiptText + "Kvitto för cykel " + bikeId + "\n";
-        int startedMinutes = seconds / SecondsPerMinute;
-        if (seconds % SecondsPerMinute != 0)
-        {
-            startedMinutes = startedMinutes + 1;
-        }
+        
+        int startedMinutes = GetStartedMinutes(seconds);
+        
         decimal priceBeforeDiscount = 10 + startedMinutes * 2.5m;
         if (priceBeforeDiscount > 250)
         {
@@ -68,5 +66,17 @@ public class ReceiptHelper
         }
 
         return "Hej " + customerName + "!\n";
+    }
+
+    private int GetStartedMinutes(int seconds)
+    {
+        int startedMinutes = seconds / SecondsPerMinute;
+
+        if (seconds % SecondsPerMinute != 0)
+        {
+            startedMinutes = startedMinutes + 1;
+        }
+
+        return startedMinutes;
     }
 }
