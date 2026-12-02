@@ -34,7 +34,7 @@ public class ReceiptHelperTests
             "Att betala: 15,00 kr\n" +
             "Skickas till anna@example.com\n";
 
-        string actual = _helper.Make("Anna", 61, 7, 0, "anna@example.com", true);
+        string actual = _helper.Make("Anna", 61, 7, CustomerType.Regular, "anna@example.com", true);
 
         Assert.Equal(expected, actual);
     }
@@ -83,7 +83,7 @@ public class ReceiptHelperTests
             "Att betala: 49,50 kr\n" +
             "Skickas till anna@example.com\n";
 
-        string actual = _helper.Make("Anna", 1080, 7, 1, "anna@example.com", true);
+        string actual = _helper.Make("Anna", 1080, 7, CustomerType.Student, "anna@example.com", true);
 
         Assert.Equal(expected, actual);
     }
@@ -100,7 +100,7 @@ public class ReceiptHelperTests
             "Att betala: 44,00 kr\n" +
             "Skickas till anna@example.com\n";
 
-        string actual = _helper.Make("Anna", 1080, 7, 2, "anna@example.com", true);
+        string actual = _helper.Make("Anna", 1080, 7, CustomerType.Pensioner, "anna@example.com", true);
 
         Assert.Equal(expected, actual);
     }
@@ -117,7 +117,7 @@ public class ReceiptHelperTests
             "Att betala: 27,50 kr\n" +
             "Skickas till anna@example.com\n";
 
-        string actual = _helper.Make("Anna", 1080, 7, 3, "anna@example.com", true);
+        string actual = _helper.Make("Anna", 1080, 7, CustomerType.Staff, "anna@example.com", true);
 
         Assert.Equal(expected, actual);
     }

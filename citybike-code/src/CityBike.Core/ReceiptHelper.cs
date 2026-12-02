@@ -9,7 +9,13 @@ public class ReceiptHelper
     private const decimal StudentDiscount = 0.1m;
     private const decimal PensionerDiscount = 0.2m;
     private const decimal StaffDiscount = 0.5m;
-    public string Make(string? customerName, int seconds, int bikeId, int customerType, string? email, bool sendEmail)
+    public string Make
+        (string? customerName, 
+        int seconds, 
+        int bikeId, 
+        CustomerType customerType, 
+        string? email, 
+        bool sendEmail)
     {
         string receiptText = "";
 
@@ -26,7 +32,8 @@ public class ReceiptHelper
         }
         receiptText = receiptText + "Tid: " + startedMinutes + " påbörjade minuter\n";
         receiptText = receiptText + "Pris före rabatt: " +
-    FormatAmount(priceBeforeDiscount) + " kr\n";        
+    FormatAmount(priceBeforeDiscount) + " kr\n";
+            
         decimal discountAmount = CalculateDiscount(customerType, priceBeforeDiscount);
         
         if (discountAmount > 0)
@@ -63,23 +70,22 @@ public class ReceiptHelper
         return startedMinutes;
     }
 
-    private decimal CalculateDiscount(int customerType, decimal priceBeforeDiscount)
+    private decimal CalculateDiscount(CustomerType customerType, decimal priceBeforeDiscount)
     {
         decimal discountAmount = 0;
 
-        if (customerType == 1)
-        {
-            discountAmount = priceBeforeDiscount * StudentDiscount;
-        }
-        else if (customerType == 2)
-        {
-            discountAmount = priceBeforeDiscount * PensionerDiscount;
-        }
-        else if (customerType == 3)
-        {
-            discountAmount = priceBeforeDiscount * StaffDiscount;
-        }
-
+        if (customerType == CustomerType.Student)
+            {
+                discountAmount = priceBeforeDiscount * StudentDiscount;
+            }
+            else if (customerType == CustomerType.Pensioner)
+            {
+                discountAmount = priceBeforeDiscount * PensionerDiscount;
+            }
+            else if (customerType == CustomerType.Staff)
+            {
+                discountAmount = priceBeforeDiscount * StaffDiscount;
+            }
         return discountAmount;
     }
 
