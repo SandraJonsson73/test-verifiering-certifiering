@@ -12,21 +12,9 @@ public class ReceiptHelper
     public string Make(string? customerName, int seconds, int bikeId, int customerType, string? email, bool sendEmail)
     {
         string receiptText = "";
-        if (customerName != null)
-        {
-            if (customerName.Length > 0)
-            {
-                receiptText = receiptText + "Hej " + customerName + "!\n";
-            }
-            else
-            {
-                receiptText = receiptText + "Hej!\n";
-            }
-        }
-        else
-        {
-            receiptText = receiptText + "Hej!\n";
-        }
+        
+        receiptText = receiptText + GetGreeting(customerName);
+        
         receiptText = receiptText + "Kvitto för cykel " + bikeId + "\n";
         int startedMinutes = seconds / SecondsPerMinute;
         if (seconds % SecondsPerMinute != 0)
@@ -71,5 +59,14 @@ public class ReceiptHelper
             }
         }
         return receiptText;
+    }
+    private string GetGreeting(string? customerName)
+    {
+        if (string.IsNullOrEmpty(customerName))
+        {
+            return "Hej!\n";
+        }
+
+        return "Hej " + customerName + "!\n";
     }
 }
