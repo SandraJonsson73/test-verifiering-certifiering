@@ -6,65 +6,65 @@ public class ReceiptHelper
 {
     public string Make(string? customerName, int seconds, int bikeId, int customerType, string? email, bool sendEmail)
     {
-        string r = "";
+        string receiptText = "";
         if (customerName != null)
         {
             if (customerName.Length > 0)
             {
-                r = r + "Hej " + customerName + "!\n";
+                receiptText = receiptText + "Hej " + customerName + "!\n";
             }
             else
             {
-                r = r + "Hej!\n";
+                receiptText = receiptText + "Hej!\n";
             }
         }
         else
         {
-            r = r + "Hej!\n";
+            receiptText = receiptText + "Hej!\n";
         }
-        r = r + "Kvitto för cykel " + bikeId + "\n";
-        int m = seconds / 60;
+        receiptText = receiptText + "Kvitto för cykel " + bikeId + "\n";
+        int startedMinutes = seconds / 60;
         if (seconds % 60 != 0)
         {
-            m = m + 1;
+            startedMinutes = startedMinutes + 1;
         }
-        decimal p = 10 + m * 2.5m;
-        if (p > 250)
+        decimal priceBeforeDiscount = 10 + startedMinutes * 2.5m;
+        if (priceBeforeDiscount > 250)
         {
-            p = 250;
+            priceBeforeDiscount = 250;
         }
-        r = r + "Tid: " + m + " påbörjade minuter\n";
-        r = r + "Pris före rabatt: " + p.ToString("0.00", CultureInfo.InvariantCulture).Replace('.', ',') + " kr\n";
-        decimal d = 0;
+        receiptText = receiptText + "Tid: " + startedMinutes + " påbörjade minuter\n";
+        receiptText = receiptText + "Pris före rabatt: " + priceBeforeDiscount.ToString("0.00", CultureInfo.InvariantCulture).Replace('.', ',') + " kr\n";
+        decimal discountAmount = 0;
         if (customerType == 1)
         {
-            d = p * 0.1m;
+            discountAmount = priceBeforeDiscount * 0.1m;
         }
         else if (customerType == 2)
         {
-            d = p * 0.2m;
+            discountAmount = priceBeforeDiscount * 0.2m;
         }
         else if (customerType == 3)
         {
-            d = p * 0.5m;
+            discountAmount = priceBeforeDiscount * 0.5m;
         }
-        if (d > 0)
+        if (discountAmount > 0)
         {
-            r = r + "Rabatt: " + d.ToString("0.00", CultureInfo.InvariantCulture).Replace('.', ',') + " kr\n";
+            receiptText = receiptText + "Rabatt: " + discountAmount.ToString("0.00", CultureInfo.InvariantCulture).Replace('.', ',') + " kr\n";
         }
-        decimal f = p - d;
-        r = r + "Att betala: " + f.ToString("0.00", CultureInfo.InvariantCulture).Replace('.', ',') + " kr\n";
+        decimal finalPrice = priceBeforeDiscount - discountAmount;
+        receiptText = receiptText + "Att betala: " + finalPrice.ToString("0.00", CultureInfo.InvariantCulture).Replace('.', ',') + " kr\n";
         if (sendEmail)
         {
             if (email != null && email.Contains("@"))
             {
-                r = r + "Skickas till " + email + "\n";
+                receiptText = receiptText + "Skickas till " + email + "\n";
             }
             else
             {
-                r = r + "Ingen giltig e-postadress, kvittot skickas inte\n";
+                receiptText = receiptText + "Ingen giltig e-postadress, kvittot skickas inte\n";
             }
         }
-        return r;
+        return receiptText;
     }
 }
