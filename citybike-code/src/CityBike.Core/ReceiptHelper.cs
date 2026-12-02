@@ -9,41 +9,29 @@ public class ReceiptHelper
     private const decimal StudentDiscount = 0.1m;
     private const decimal PensionerDiscount = 0.2m;
     private const decimal StaffDiscount = 0.5m;
-    public string Make
-        (string? customerName, 
-        int seconds, 
-        int bikeId, 
-        CustomerType customerType, 
-        string? email, 
-        bool sendEmail)
+    public string Make(string? customerName, int seconds, int bikeId,
+        CustomerType customerType, string? email, bool sendEmail)
     {
-        string receiptText = "";
+        string receiptText = GetGreeting(customerName);
+        receiptText += "Kvitto för cykel " + bikeId + "\n";
 
-        receiptText = receiptText + GetGreeting(customerName);
-        
-        receiptText = receiptText + "Kvitto för cykel " + bikeId + "\n";
-        
         int startedMinutes = GetStartedMinutes(seconds);
-        
-        PriceCalculator priceCalculator = new PriceCalculator();
-        decimal priceBeforeDiscount = priceCalculator.Calculate(seconds);        
+        decimal priceBeforeDiscount = new PriceCalculator().Calculate(seconds);
 
-        receiptText = receiptText + "Tid: " + startedMinutes + " påbörjade minuter\n";
-        receiptText = receiptText + "Pris före rabatt: " +
-        FormatAmount(priceBeforeDiscount) + " kr\n";
-            
+        receiptText += "Tid: " + startedMinutes + " påbörjade minuter\n";
+        receiptText += "Pris före rabatt: " + FormatAmount(priceBeforeDiscount) + " kr\n";
+
         decimal discountAmount = CalculateDiscount(customerType, priceBeforeDiscount);
-        
+
         if (discountAmount > 0)
         {
-            receiptText = receiptText + "Rabatt: " +
-                FormatAmount(discountAmount) + " kr\n";
-        }        
+            receiptText += "Rabatt: " + FormatAmount(discountAmount) + " kr\n";
+        }
+
         decimal finalPrice = priceBeforeDiscount - discountAmount;
-    receiptText = receiptText + "Att betala: " +
-    FormatAmount(finalPrice) + " kr\n";    
-    receiptText = receiptText + GetEmailLine(email, sendEmail);
-        
+        receiptText += "Att betala: " + FormatAmount(finalPrice) + " kr\n";
+        receiptText += GetEmailLine(email, sendEmail);
+
         return receiptText;
     }
     private string GetGreeting(string? customerName)
@@ -73,17 +61,17 @@ public class ReceiptHelper
         decimal discountAmount = 0;
 
         if (customerType == CustomerType.Student)
-            {
-                discountAmount = priceBeforeDiscount * StudentDiscount;
-            }
-            else if (customerType == CustomerType.Pensioner)
-            {
-                discountAmount = priceBeforeDiscount * PensionerDiscount;
-            }
-            else if (customerType == CustomerType.Staff)
-            {
-                discountAmount = priceBeforeDiscount * StaffDiscount;
-            }
+        {
+            discountAmount = priceBeforeDiscount * StudentDiscount;
+        }
+        else if (customerType == CustomerType.Pensioner)
+        {
+            discountAmount = priceBeforeDiscount * PensionerDiscount;
+        }
+        else if (customerType == CustomerType.Staff)
+        {
+            discountAmount = priceBeforeDiscount * StaffDiscount;
+        }
         return discountAmount;
     }
 
