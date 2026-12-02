@@ -35,17 +35,9 @@ public class ReceiptHelper
         }
         decimal finalPrice = priceBeforeDiscount - discountAmount;
         receiptText = receiptText + "Att betala: " + finalPrice.ToString("0.00", CultureInfo.InvariantCulture).Replace('.', ',') + " kr\n";
-        if (sendEmail)
-        {
-            if (email != null && email.Contains("@"))
-            {
-                receiptText = receiptText + "Skickas till " + email + "\n";
-            }
-            else
-            {
-                receiptText = receiptText + "Ingen giltig e-postadress, kvittot skickas inte\n";
-            }
-        }
+    
+    receiptText = receiptText + GetEmailLine(email, sendEmail);
+        
         return receiptText;
     }
     private string GetGreeting(string? customerName)
@@ -88,5 +80,20 @@ public class ReceiptHelper
         }
 
         return discountAmount;
+    }
+
+    private string GetEmailLine(string? email, bool sendEmail)
+    {
+        if (!sendEmail)
+        {
+            return "";
+        }
+
+        if (email != null && email.Contains("@"))
+        {
+            return "Skickas till " + email + "\n";
+        }
+
+        return "Ingen giltig e-postadress, kvittot skickas inte\n";
     }
 }
