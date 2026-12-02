@@ -25,14 +25,12 @@ public class ReceiptHelper
         
         int startedMinutes = GetStartedMinutes(seconds);
         
-        decimal priceBeforeDiscount = 10 + startedMinutes * 2.5m;
-        if (priceBeforeDiscount > 250)
-        {
-            priceBeforeDiscount = 250;
-        }
+        PriceCalculator priceCalculator = new PriceCalculator();
+        decimal priceBeforeDiscount = priceCalculator.Calculate(seconds);        
+
         receiptText = receiptText + "Tid: " + startedMinutes + " påbörjade minuter\n";
         receiptText = receiptText + "Pris före rabatt: " +
-    FormatAmount(priceBeforeDiscount) + " kr\n";
+        FormatAmount(priceBeforeDiscount) + " kr\n";
             
         decimal discountAmount = CalculateDiscount(customerType, priceBeforeDiscount);
         
