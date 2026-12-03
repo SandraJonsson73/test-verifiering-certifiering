@@ -13,16 +13,13 @@ public class TripLogger
 
     public int ParseSeconds(string text)
     {
-        try
+        if (int.TryParse(text, out int seconds))
         {
-            return int.Parse(text);
+            return seconds;
         }
-        catch (Exception)
-        {
-            return 0;
-        }
-    }
 
+        return 0;
+    }
     public void Fail()
     {
         throw new Exception("Något gick fel");
