@@ -18,7 +18,7 @@ public class TripLogger
 
     public int ParseSeconds(string text)
     {
-        if (int.TryParse(text, out int seconds))
+        if (int.TryParse(text, NumberStyles.Integer, CultureInfo.InvariantCulture, out int seconds))
         {
             return seconds;
         }
